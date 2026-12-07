@@ -18,3 +18,22 @@
 ---
 
 ## ⚙️ Arquitectura del Sistema
+[Cliente Remesadora / Webhook]
+               │ (1) HTTP POST (Notificación de Pago)
+               ▼
+   ┌───────────────────────┐
+   │ API Backend (Horse)   │ ◄── (2) Validación JWT & Rate Limiting
+   └───────────┬───────────┘
+               │
+               │ (3) Transacción Atómica
+               ▼
+   ┌───────────────────────┐
+   │ PostgreSQL (DB Engine)│ ──► [Calcula Vigencia + Emite Póliza]
+   └───────────┬───────────┘
+               │
+               │ (4) Sincronización en Tiempo Real
+               ▼
+   ┌───────────────────────┐
+   │ Mobile App (Flutter)  │ ──► "¡Tu seguro médico está activo!"
+   └───────────────────────┘
+
